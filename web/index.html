@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Correct mobile meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="elpher">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>elpher</title>
+  <link rel="manifest" href="manifest.json">
+
+  <script>
+    // Defines the service worker version fallback to fix compilation error
+    var serviceWorkerVersion = null;
+  </script>
+
+  <!-- 1. Fixed Firebase Core and Firestore SDK Scripts -->
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+
+  <!-- 2. Your Live Config Values Correctly Inserted -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdNIrlOgJicrsLTUplHWijOBNu8OwhzRo",
+      authDomain: "tamil-8d17f.firebaseapp.com",
+      projectId: "tamil-8d17f",
+      storageBucket: "tamil-8d17f.firebasestorage.app",
+      messagingSenderId: "935921396808",
+      appId: "1:935921396808:web:c59883db62b30d557bfc7d",
+      measurementId: "G-GCDBCPR6DS"
+    };
+    // Initialize Firebase globally for the web runner context
+    firebase.initializeApp(firebaseConfig);
+  </script>
+</head>
+<body>
+  <!-- Core Flutter Engine Loader Script -->
+  <script src="flutter.js" defer></script>
+  <script>
+    window.addEventListener('load', function(ev) {
+      // Download main.dart.js
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: serviceWorkerVersion,
+        },
+        onEntrypointLoaded: function(engineInitializer) {
+          engineInitializer.initializeEngine().then(function(appRunner) {
+            appRunner.runApp();
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

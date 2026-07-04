@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "935921396808",
+    "project_id": "tamil-8d17f",
+    "storage_bucket": "tamil-8d17f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:935921396808:android:73386fce099627a07bfc7d",
+        "android_client_info": {
+          "package_name": "com.example.mydemo_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2VYcLE744hAC1dFH095DcO_TO6LvPyHA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

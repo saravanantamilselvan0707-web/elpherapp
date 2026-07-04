@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart'; // ADD THIS LINE FIRST
+
+// Your existing class CategoryCard declaration continues below...
