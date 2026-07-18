@@ -4,7 +4,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/services.dart';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-import 'dart:html' as html;
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
 
 class PaymentScreen extends StatefulWidget {
   final int amount;
@@ -30,7 +31,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   bool _isLoading = false;
 
-  // ✅ DOWNLOAD QR (FIXED WORKING WEB VERSION)
+  // ✅ FIXED DOWNLOAD QR FOR NATIVE MOBILE (ANDROID/iOS)
   Future<void> _downloadQr(String data) async {
     try {
       final painter = QrPainter.withQr(
@@ -44,25 +45,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
       );
 
       final ui.Image image = await painter.toImage(600);
-      final byteData =
-          await image.toByteData(format: ui.ImageByteFormat.png);
+      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
 
       if (byteData == null) return;
 
       final Uint8List bytes = byteData.buffer.asUint8List();
 
-      final blob = html.Blob([bytes], 'image/png');
-      final url = html.Url.createObjectUrlFromBlob(blob);
+      // 💾 Get local device directory path
+      final directory = await getApplicationDocumentsDirectory();
+      final filePath = '${directory.path}/UPI_QR.png';
 
-      html.AnchorElement(href: url)
-        ..setAttribute("download", "UPI_QR.png")
-        ..click();
-
-      html.Url.revokeObjectUrl(url);
+      // ✏️ Write bytes to file on local disk
+      final file = File(filePath);
+      await file.writeAsBytes(bytes);
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("QR Downloaded Successfully")),
+          SnackBar(content: Text("QR Saved to: $filePath")),
         );
       }
     } catch (e) {
@@ -103,23 +102,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   children: [
                     const Icon(Icons.qr_code_scanner,
                         size: 60, color: Colors.indigo),
-
                     const SizedBox(height: 12),
-
                     const Text(
                       "Instant UPI Checkout",
                       style:
                           TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
-
                     const SizedBox(height: 8),
-
                     const Text(
                       "Scan using any UPI App (GPay, PhonePe, Paytm)",
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.grey, fontSize: 13),
                     ),
-
                     const Divider(height: 32),
 
                     // ✅ QR
@@ -128,22 +122,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       version: QrVersions.auto,
                       size: 220,
                     ),
-
                     const SizedBox(height: 10),
 
                     // ✅ DOWNLOAD BUTTON
                     TextButton.icon(
                       onPressed: () => _downloadQr(upiPayload),
-                      icon: const Icon(Icons.download,
-                          color: Colors.indigo),
+                      icon: const Icon(Icons.download, color: Colors.indigo),
                       label: const Text(
                         "Download QR Code",
                         style: TextStyle(color: Colors.indigo),
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
                     Text(
                       "₹${widget.amount}",
                       style: const TextStyle(
@@ -151,7 +141,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           fontWeight: FontWeight.bold,
                           color: Colors.indigo),
                     ),
-
                     const SizedBox(height: 10),
 
                     // ✅ COPY UPI ID
@@ -170,16 +159,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               ClipboardData(text: businessUpiId),
                             );
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                  content: Text("UPI ID Copied")),
+                              const SnackBar(content: Text("UPI ID Copied")),
                             );
                           },
                         )
                       ],
                     ),
-
                     const Divider(height: 25),
-
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -188,9 +174,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         Text(widget.userName),
                       ],
                     ),
-
                     const SizedBox(height: 8),
-
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -199,7 +183,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         Text(widget.userPhone),
                       ],
                     ),
-
                     const SizedBox(height: 25),
 
                     // ✅ PAYMENT BUTTON
@@ -229,35 +212,27 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                     context: context,
                                     barrierDismissible: false,
                                     builder: (_) => AlertDialog(
-                                      title: const Text(
-                                          "Booking Successful"),
-                                      content: const Text(
-                                          "Payment marked as paid."),
+                                      title: const Text("Booking Successful"),
+                                      content: const Text("Payment marked as paid."),
                                       actions: [
                                         TextButton(
-                                          onPressed: () {
-                                            Navigator.pop(context);
-                                            Navigator.of(context)
-                                                .popUntil(
-                                                    (r) => r.isFirst);
-                                          },
+                                          onPressed: () => Navigator.pop(context),
                                           child: const Text("OK"),
                                         )
                                       ],
                                     ),
                                   );
-                                } finally {
+                                } catch (e) {
                                   if (mounted) {
-                                    setState(() => _isLoading = false);
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(content: Text("Update failed: $e")),
+                                    );
                                   }
+                                } finally {
+                                  if (mounted) setState(() => _isLoading = false);
                                 }
                               },
-                        child: _isLoading
-                            ? const CircularProgressIndicator(
-                                color: Colors.white,
-                                strokeWidth: 2,
-                              )
-                            : const Text("I Have Paid"),
+                        child: const Text("Mark as Paid"),
                       ),
                     ),
                   ],

@@ -14,12 +14,11 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   
-  // 🌟 FUNCTION 1: Handles the Firebase saving process with a loading indicator
   void _processFirebaseBooking(BuildContext context, int totalAmount, SharedPreferences prefs) async {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => const Center(child: CircularProgressIndicator(color: Colors.indigo)),
+      builder: (context) => const Center(child: CircularProgressIndicator(color: Colors.indigoAccent)),
     );
 
     try {
@@ -34,7 +33,6 @@ class _CartScreenState extends State<CartScreen> {
         };
       }).toList();
 
-      // 🌟 FIXED: Captured DocumentReference to get the auto-generated Document ID
       DocumentReference docRef = await FirebaseFirestore.instance.collection('bookings').add({
         'customer_name': name,
         'customer_phone': phone,
@@ -67,7 +65,7 @@ class _CartScreenState extends State<CartScreen> {
               amount: totalAmount,
               userName: name,
               userPhone: phone,
-              bookingId: docRef.id, // 🌟 FIXED: Passed the generated Firebase ID to PaymentScreen
+              bookingId: docRef.id, 
             ),
           ),
         );
@@ -93,8 +91,13 @@ class _CartScreenState extends State<CartScreen> {
     int totalAmount = cartItems.fold(0, (sum, item) => sum + item.price);
 
     return Scaffold(
+      // 🟢 UPDATED: Dark Graphite Page Canvas
+      backgroundColor: const Color(0xFF121212), 
       appBar: AppBar(
         title: const Text("Cart"),
+        // 🟢 UPDATED: Dark Slate AppBar with White Typography
+        backgroundColor: const Color(0xFF1E1E1E), 
+        foregroundColor: Colors.white,
         elevation: 0,
       ),
       body: cartItems.isEmpty
@@ -113,14 +116,21 @@ class _CartScreenState extends State<CartScreen> {
                       final item = cartItems[index];
                       return Card(
                         margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-                        elevation: 1,
+                        elevation: 0,
+                        // 🟢 UPDATED: Dark Slate card surface background
+                        color: const Color(0xFF1E1E1E), 
                         child: ListTile(
-                          leading: const Icon(Icons.home_repair_service, color: Colors.indigo),
+                          leading: const Icon(Icons.home_repair_service, color: Colors.indigoAccent),
                           title: Text(
                             item.service,
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                            // 🟢 UPDATED: Main title text turns white
+                            style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white), 
                           ),
-                          subtitle: Text("Issue: ${item.issue}"),
+                          subtitle: Text(
+                            "Issue: ${item.issue}",
+                            // 🟢 UPDATED: Secondary description details set to subtle grey
+                            style: const TextStyle(color: Colors.grey), 
+                          ),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -128,7 +138,7 @@ class _CartScreenState extends State<CartScreen> {
                                 "₹${item.price}",
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.green,
+                                  color: Colors.lightGreenAccent,
                                   fontSize: 16,
                                 ),
                               ),
@@ -158,10 +168,11 @@ class _CartScreenState extends State<CartScreen> {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    // 🟢 UPDATED: Darkened bottom details panel container background
+                    color: const Color(0xFF1E1E1E), 
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.grey.withOpacity(0.2),
+                        color: Colors.black.withOpacity(0.3),
                         blurRadius: 10,
                         offset: const Offset(0, -5),
                       )
@@ -174,8 +185,14 @@ class _CartScreenState extends State<CartScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text("Total Amount:", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                            Text("₹$totalAmount", style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.indigo)),
+                            const Text(
+                              "Total Amount:", 
+                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                            ),
+                            Text(
+                              "₹$totalAmount", 
+                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.indigoAccent),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 15),
@@ -184,7 +201,7 @@ class _CartScreenState extends State<CartScreen> {
                           height: 50,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.indigo,
+                              backgroundColor: Colors.indigoAccent,
                               foregroundColor: Colors.white,
                             ),
                             onPressed: () async {

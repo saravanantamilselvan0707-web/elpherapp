@@ -17,28 +17,58 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Premium dark graphite background
+      backgroundColor: const Color(0xFF121212), 
       appBar: AppBar(
-        title: const Text("elpher"),
+        // 🟢 FIXED: Uses a native Flutter Icon combined with typography to bypass CORS blocks entirely
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                // Matches the light blue accent scheme from your categories
+                color: const Color(0xFF2196F3).withOpacity(0.15),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(
+                Icons.home_repair_service_rounded,
+                color: Color(0xFF64B5F6), // Vibrant blue icon color
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 12),
+            const Text(
+              "Helpher.co.in",
+              style: TextStyle(
+                color: Colors.white, 
+                fontSize: 20, 
+                fontWeight: FontWeight.bold,
+                letterSpacing: 0.5,
+              ),
+            ),
+          ],
+        ),
+        // Slate dark top header with matching white text components
+        backgroundColor: const Color(0xFF1E1E1E), 
+        foregroundColor: Colors.white,
+        elevation: 0,
         actions: [
-          // ✅ Employee Dashboard button has been entirely removed from this block
           Stack(
             alignment: Alignment.center,
             children: [
               IconButton(
-                icon: const Icon(Icons.shopping_cart),
+                icon: const Icon(Icons.shopping_cart, color: Colors.white),
                 onPressed: () async {
                   await Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => CartScreen(),
+                      builder: (_) => const CartScreen(),
                     ),
                   );
-                  // Refresh home view badge numbers when returning from cart actions
                   if (mounted) setState(() {});
                 },
               ),
-              
-              // Dynamic conditional checking your globally visible basket item count
               if (CartService.cartItems.isNotEmpty)
                 Positioned(
                   right: 4,
@@ -78,10 +108,10 @@ class _HomeScreenState extends State<HomeScreen> {
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
+              color: Colors.white, 
             ),
           ),
           const SizedBox(height: 15),
-          // Dynamically loops and lists your active serviceCategories models
           ...serviceCategories.map(
             (category) => CategoryCard(category: category),
           ),

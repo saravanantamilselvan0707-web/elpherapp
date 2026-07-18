@@ -221,7 +221,6 @@ class _BookingScreenState extends State<BookingScreen> {
                   return;
                 }
 
-                // Step A: Save custom form variables into the service instance
                 CartService.addItem(
                   CartItem(
                     category: widget.category.name,
@@ -238,7 +237,6 @@ class _BookingScreenState extends State<BookingScreen> {
                   ),
                 );
 
-                // Step B: Show success badge toast
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text("Service added to cart successfully."),
@@ -246,8 +244,6 @@ class _BookingScreenState extends State<BookingScreen> {
                   ),
                 );
 
-                // Step C: Route cleanly back to Home dashboard view panel
-                // This allows items to be populated and managed in your CartScreen
                 Navigator.pop(context);
               },
               child: const Text(

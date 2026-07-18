@@ -23,15 +23,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     setState(() { _isLoading = true; });
 
     try {
-      // 1. Authenticate user for free using Anonymous Auth
       UserCredential userCredential = await FirebaseAuth.instance.signInAnonymously();
       String uid = userCredential.user!.uid;
 
-      // 2. Format inputs cleanly before sending to Firestore
       String cleanName = _nameController.text.trim();
-      String cleanPhone = _phoneController.text.replaceAll(' ', '').trim(); // Result: +919876543210
+      String cleanPhone = _phoneController.text.replaceAll(' ', '').trim(); 
 
-      // 3. Save details to Firestore
       await FirebaseFirestore.instance.collection('users').doc(uid).set({
         'uid': uid,
         'name': cleanName,
@@ -39,7 +36,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         'registeredAt': FieldValue.serverTimestamp(),
       });
 
-      // 4. Save to SharedPreferences so CartScreen knows the user is logged in
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('is_registered', true);
       await prefs.setString('user_name', cleanName);
@@ -49,9 +45,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("🎉 Account Registered Successfully!")),
+          const SnackBar(
+            content: Text("🎉 Account Registered Successfully!"),
+            backgroundColor: Colors.green,
+          ),
         );
-        Navigator.pop(context); // Returns to CartScreen to complete checkout process
+        Navigator.pop(context); 
       }
 
     } catch (e) {
@@ -66,12 +65,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // 🟢 UI STYLE: Re-usable input outlines to match other dark mode pages
+    final customOutlineBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(color: Colors.white24),
+    );
+    final customFocusedBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(color: Colors.indigoAccent, width: 2),
+    );
+    final customErrorBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
+    );
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
+      // 🟢 CHANGED: Set to dark graphite background canvas
+      backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
         title: const Text("Create Account"),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        // 🟢 CHANGED: Set to slate dark app bar header with white typography
+        backgroundColor: const Color(0xFF1E1E1E),
+        foregroundColor: Colors.white,
         elevation: 0,
       ),
       body: Center(
@@ -84,11 +99,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.assignment_ind_rounded, size: 80, color: Colors.blue),
+                  // 🟢 CHANGED: Swapped basic blue with your clean branding indigo accent
+                  const Icon(Icons.assignment_ind_rounded, size: 80, color: Colors.indigoAccent),
                   const SizedBox(height: 20),
                   const Text(
                     "Enter Registration Details",
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
                   ),
                   const SizedBox(height: 12),
                   const Text(
@@ -101,12 +117,19 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   // 🌟 FULL NAME INPUT FIELD
                   TextFormField(
                     controller: _nameController,
-                    decoration: const InputDecoration(
+                    // 🟢 CHANGED: High contrast text color setup for high visibility
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    cursorColor: Colors.indigoAccent,
+                    decoration: InputDecoration(
                       labelText: "Full Name", 
-                      prefixIcon: Icon(Icons.person_outline),
-                      border: OutlineInputBorder(),
+                      labelStyle: const TextStyle(color: Colors.grey),
+                      prefixIcon: const Icon(Icons.person_outline, color: Colors.white70),
+                      enabledBorder: customOutlineBorder,
+                      focusedBorder: customFocusedBorder,
+                      errorBorder: customErrorBorder,
+                      focusedErrorBorder: customErrorBorder,
+                      border: customOutlineBorder,
                     ),
-                    // Only allows upper/lowercase letters and spaces
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
                     ],
@@ -122,25 +145,32 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   TextFormField(
                     controller: _phoneController,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(
+                    // 🟢 CHANGED: High contrast text color setup for high visibility
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    cursorColor: Colors.indigoAccent,
+                    decoration: InputDecoration(
                       labelText: "Mobile Number", 
                       hintText: "+91 9876543210",
-                      prefixIcon: Icon(Icons.phone_android_outlined),
-                      border: OutlineInputBorder(),
+                      hintStyle: const TextStyle(color: Colors.white24),
+                      labelStyle: const TextStyle(color: Colors.grey),
+                      prefixIcon: const Icon(Icons.phone_android_outlined, color: Colors.white70),
+                      enabledBorder: customOutlineBorder,
+                      focusedBorder: customFocusedBorder,
+                      errorBorder: customErrorBorder,
+                      focusedErrorBorder: customErrorBorder,
+                      border: customOutlineBorder,
                     ),
-                    // Hardcodes the text limit to exactly 14 characters ("+91 " + 10 digits)
                     inputFormatters: [
                       LengthLimitingTextInputFormatter(14),
                     ],
                     validator: (v) {
                       if (v == null || v.isEmpty) return "Enter your mobile number";
                       
-                      // Remove spaces to calculate true number count
                       String rawNumbers = v.replaceAll(' ', '');
                       if (!rawNumbers.startsWith('+91')) {
                         return "Number must begin with +91";
                       }
-                      if (rawNumbers.length != 13) { // 13 characters = '+' (1) + '91' (2) + 10 digits (10)
+                      if (rawNumbers.length != 13) { 
                         return "Mobile number must be exactly 10 digits long";
                       }
                       return null;
@@ -153,9 +183,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     height: 54,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue, 
+                        // 🟢 CHANGED: Modern indigo action button setup
+                        backgroundColor: Colors.indigoAccent, 
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        elevation: 0,
                       ),
                       onPressed: _isLoading ? null : _registerAndBook,
                       child: _isLoading

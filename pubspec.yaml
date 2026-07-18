@@ -23,12 +23,23 @@ dependencies:
   url_launcher: ^6.3.2
   qr_flutter: ^4.1.0
   flutter_sharing_intent: ^2.0.4
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^5.0.0
+  
+  # Registered the icon generator tool package dependency here
+  flutter_launcher_icons: ^0.13.1
 
 flutter:
   uses-material-design: true
+
+# 🟢 FIXED: Removed image_url and cleanly restored the mandatory image_path configuration
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "web/assets/logo.png"
+  min_sdk_android: 21

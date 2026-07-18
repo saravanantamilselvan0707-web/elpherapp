@@ -7,30 +7,42 @@
   <meta content="IE=edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="A new Flutter project.">
 
-  <!-- Correct mobile meta tags & icons -->
+  <!-- Mobile settings -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="elpher">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
-  <!-- Favicon -->
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>elpher</title>
+
   <link rel="manifest" href="manifest.json">
 
   <script>
-    // Defines the service worker version fallback to fix compilation error
     var serviceWorkerVersion = null;
   </script>
 
-  <!-- 1. Fixed Firebase Core and Firestore SDK Scripts -->
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
 
-  <!-- 2. Your Live Config Values Correctly Inserted -->
+  <!-- ========================= -->
+  <!-- Firebase SDK -->
+  <!-- ========================= -->
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+
+  <!-- ========================= -->
+  <!-- Firebase Configuration -->
+  <!-- ========================= -->
+
   <script>
+
     const firebaseConfig = {
       apiKey: "AIzaSyCdNIrlOgJicrsLTUplHWijOBNu8OwhzRo",
       authDomain: "tamil-8d17f.firebaseapp.com",
@@ -40,27 +52,61 @@
       appId: "1:935921396808:web:c59883db62b30d557bfc7d",
       measurementId: "G-GCDBCPR6DS"
     };
-    // Initialize Firebase globally for the web runner context
+
+
+    // Initialize Firebase
     firebase.initializeApp(firebaseConfig);
+
+
+    console.log("Firebase initialized successfully");
+
   </script>
+
+
 </head>
+
+
 <body>
-  <!-- Core Flutter Engine Loader Script -->
+
+
+  <!-- Flutter loader -->
   <script src="flutter.js" defer></script>
+
+
   <script>
+
     window.addEventListener('load', function(ev) {
-      // Download main.dart.js
+
+
       _flutter.loader.loadEntrypoint({
+
         serviceWorker: {
           serviceWorkerVersion: serviceWorkerVersion,
         },
+
+
         onEntrypointLoaded: function(engineInitializer) {
-          engineInitializer.initializeEngine().then(function(appRunner) {
-            appRunner.runApp();
-          });
+
+
+          engineInitializer
+            .initializeEngine()
+            .then(function(appRunner) {
+
+              appRunner.runApp();
+
+            });
+
+
         }
+
       });
+
+
     });
+
+
   </script>
+
+
 </body>
 </html>

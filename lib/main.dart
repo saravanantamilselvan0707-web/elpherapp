@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
-// 1. FIXED: Pointing to your exact subfolder directory paths
+// Pointing to your exact subfolder directory paths
 import 'package:mydemo_app/screens/home_screen.dart'; 
 import 'package:mydemo_app/features/auth/screens/login_screen.dart';
 
@@ -21,12 +21,20 @@ class BookingApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'elpher',
+      title: 'Helpher',
+      
+      // 🟢 UPDATED: Global Theme configured for Option 3: Modern Dark Mode
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF5F6FA),
+        brightness: Brightness.dark, // Switches default components to a clean dark profile
+        scaffoldBackgroundColor: const Color(0xFF121212), // Deep premium graphite canvas background
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF1E1E1E), // Slate dark top navigation header
+          foregroundColor: Colors.white,
+          elevation: 0,
+        ),
       ),
-      // 2. FIXED: Keeps Home Screen const while letting users explore first
+      
       home: const HomeScreen(), 
     );
   }
